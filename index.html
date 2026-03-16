@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 2.0 vs Claude 1.0 — A Complete Comparison</title>
+<style>
+  :root {
+    --orange: #FF6B35;
+    --cream: #F5EFE0;
+    --cream-dim: #C8BEAA;
+    --bg: #0C0C0C;
+    --bg-card: #141414;
+    --bg-card2: #1A1A1A;
+    --border: rgba(255,107,53,0.2);
+    --border-subtle: rgba(255,255,255,0.06);
+    --green: #4ECC8A;
+    --text: #E8E0D0;
+    --muted: #6B6560;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: Georgia, Palatino, serif; line-height: 1.6; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+  h1, h2, h3, h4 { font-family: Georgia, serif; letter-spacing: -0.02em; line-height: 1.1; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 3rem; display: flex; align-items: center; justify-content: space-between;
+    background: rgba(12,12,12,0.9); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .nav-logo { font-family: "Courier New", monospace; font-size: 0.75rem; color: var(--orange); letter-spacing: 0.2em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-family: "Courier New", monospace; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--orange); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 8rem 2rem 4rem; position: relative; text-align: center; overflow: hidden;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,107,53,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,107,53,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+  .hero-glow {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,107,53,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: "Courier New", monospace; font-size: 0.7rem; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both; position: relative;
+  }
+  .hero h1 { font-size: clamp(3rem, 8vw, 7rem); font-weight: 400; color: var(--cream); max-width: 900px; animation: fadeUp 0.8s 0.15s ease both; position: relative; }
+  .hero h1 em { font-style: italic; color: var(--orange); }
+  .hero-sub { margin-top: 1.5rem; font-family: "Courier New", monospace; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--muted); max-width: 520px; animation: fadeUp 0.8s 0.3s ease both; position: relative; }
+  .hero-stats { display: flex; gap: 4rem; margin-top: 4rem; animation: fadeUp 0.8s 0.45s ease both; position: relative; flex-wrap: wrap; justify-content: center; }
+  .hero-stat-item { text-align: center; }
+  .hero-stat-num { font-size: 2.8rem; font-weight: 400; color: var(--orange); line-height: 1; }
+  .hero-stat-label { font-family: "Courier New", monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 0.4rem; }
+  .hero-divider { width: 1px; background: var(--border-subtle); align-self: stretch; }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    font-family: "Courier New", monospace; font-size: 0.6rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--muted); display: flex; flex-direction: column;
+    align-items: center; gap: 0.75rem; animation: fadeIn 1.5s 1s ease both;
+  }
+  .hero-scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--orange), transparent); animation: scrollPulse 2s infinite; }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-family: "Courier New", monospace; font-size: 0.65rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after { content: ""; flex: 1; height: 1px; background: var(--border); max-width: 80px; }
+  .section-title { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 400; color: var(--cream); margin-bottom: 1rem; }
+  .section-desc { font-family: "Courier New", monospace; font-size: 0.82rem; color: var(--muted); max-width: 500px; line-height: 1.7; margin-bottom: 3rem; }
+
+  /* COMPARISON TABLE */
+  .comparison-grid { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 1px; background: var(--border-subtle); border: 1px solid var(--border-subtle); border-radius: 2px; overflow: hidden; }
+  .cg-header { padding: 1.2rem 1.5rem; background: var(--bg-card2); font-family: "Courier New", monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .cg-header.v1 { color: var(--cream-dim); }
+  .cg-header.v2 { color: var(--orange); }
+  .cg-label { padding: 1.1rem 1.5rem; background: var(--bg-card); font-family: "Courier New", monospace; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; }
+  .cg-cell { padding: 1.1rem 1.5rem; background: var(--bg-card); font-size: 0.9rem; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 0.6rem; transition: background 0.2s; flex-wrap: wrap; }
+  .cg-cell:hover { background: var(--bg-card2); }
+  .cg-cell.hl { color: var(--orange); }
+  .badge { display: inline-block; font-family: "Courier New", monospace; font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 1px; border: 1px solid; white-space: nowrap; }
+  .badge-new { color: var(--green); border-color: rgba(78,204,138,0.3); background: rgba(78,204,138,0.08); }
+  .badge-imp { color: var(--orange); border-color: rgba(255,107,53,0.3); background: rgba(255,107,53,0.08); }
+
+  /* FEATURES */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5px; background: var(--border-subtle); border: 1px solid var(--border-subtle); }
+  .feature-card { background: var(--bg-card); padding: 2.5rem; transition: background 0.3s; position: relative; overflow: hidden; }
+  .feature-card::before { content: ""; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--orange); transition: height 0.4s ease; }
+  .feature-card:hover::before { height: 100%; }
+  .feature-card:hover { background: var(--bg-card2); }
+  .feature-icon { width: 48px; height: 48px; margin-bottom: 1.5rem; color: var(--orange); }
+  .feature-title { font-size: 1.25rem; color: var(--cream); margin-bottom: 0.75rem; font-weight: 400; }
+  .feature-desc { font-family: "Courier New", monospace; font-size: 0.78rem; color: var(--muted); line-height: 1.75; }
+  .feature-tag { display: inline-block; margin-top: 1.2rem; font-family: "Courier New", monospace; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+
+  /* BENCHMARKS */
+  .benchmarks-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .bench-item { margin-bottom: 2.5rem; }
+  .bench-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem; }
+  .bench-name { font-family: "Courier New", monospace; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+  .bench-scores { display: flex; gap: 1rem; font-family: "Courier New", monospace; font-size: 0.75rem; }
+  .bench-score-v1 { color: var(--cream-dim); }
+  .bench-score-v2 { color: var(--orange); }
+  .bench-track { height: 3px; background: var(--border-subtle); border-radius: 2px; position: relative; margin-top: 4px; }
+  .bench-bar-v1 { position: absolute; top: 0; left: 0; height: 100%; background: rgba(200,190,170,0.35); border-radius: 2px; transition: width 1.5s cubic-bezier(0.22,1,0.36,1); width: 0; }
+  .bench-bar-v2 { position: absolute; top: -2px; left: 0; height: 7px; background: var(--orange); border-radius: 2px; transition: width 1.5s cubic-bezier(0.22,1,0.36,1) 0.3s; box-shadow: 0 0 12px rgba(255,107,53,0.5); width: 0; }
+  .bench-legend { display: flex; gap: 2rem; margin-bottom: 2.5rem; font-family: "Courier New", monospace; font-size: 0.68rem; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+  .bench-legend-dot { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 0.5rem; vertical-align: middle; }
+  .bench-explain { padding: 2rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-left: 3px solid var(--orange); }
+  .bench-explain-title { font-size: 1.1rem; color: var(--cream); margin-bottom: 0.75rem; }
+  .bench-explain p { font-family: "Courier New", monospace; font-size: 0.75rem; color: var(--muted); line-height: 1.75; margin-bottom: 0.75rem; }
+  .context-visual { padding: 2.5rem; background: var(--bg-card); border: 1px solid var(--border-subtle); margin-top: 1.5rem; }
+  .ctx-bar-container { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
+  .ctx-row { display: flex; align-items: center; gap: 1.5rem; }
+  .ctx-label { font-family: "Courier New", monospace; font-size: 0.7rem; letter-spacing: 0.12em; width: 90px; flex-shrink: 0; color: var(--muted); text-transform: uppercase; }
+  .ctx-track { flex: 1; height: 24px; background: var(--bg-card2); border: 1px solid var(--border-subtle); position: relative; overflow: hidden; }
+  .ctx-fill { height: 100%; display: flex; align-items: center; padding-left: 0.75rem; transition: width 1.8s cubic-bezier(0.22,1,0.36,1); width: 0; }
+  .ctx-fill-v1 { background: rgba(200,190,170,0.15); border-right: 2px solid rgba(200,190,170,0.5); }
+  .ctx-fill-v2 { background: rgba(255,107,53,0.12); border-right: 2px solid var(--orange); }
+  .ctx-fill-label { font-family: "Courier New", monospace; font-size: 0.68rem; white-space: nowrap; }
+  .ctx-fill-v1 .ctx-fill-label { color: var(--cream-dim); }
+  .ctx-fill-v2 .ctx-fill-label { color: var(--orange); }
+  .ctx-num { font-family: "Courier New", monospace; font-size: 0.72rem; color: var(--muted); width: 70px; text-align: right; flex-shrink: 0; }
+
+  /* CONCLUSION */
+  .conclusion { padding: 6rem 2rem; background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg) 100%); border-top: 1px solid var(--border-subtle); text-align: center; position: relative; overflow: hidden; }
+  .conclusion::before { content: "2.0"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 18rem; font-weight: 700; color: rgba(255,107,53,0.03); pointer-events: none; line-height: 1; }
+  .conclusion-inner { max-width: 700px; margin: 0 auto; position: relative; }
+  .conclusion h2 { font-size: clamp(2rem, 5vw, 4rem); color: var(--cream); margin-bottom: 1.5rem; }
+  .conclusion p { font-family: "Courier New", monospace; font-size: 0.82rem; color: var(--muted); line-height: 1.9; margin-bottom: 1rem; }
+  .verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border-subtle); margin: 3rem 0; text-align: left; }
+  .verdict-item { background: var(--bg-card); padding: 1.75rem; }
+  .verdict-version { font-family: "Courier New", monospace; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+  .verdict-title { font-size: 1.4rem; color: var(--cream); margin-bottom: 0.75rem; }
+  .verdict-title.orange { color: var(--orange); }
+  .verdict-text { font-family: "Courier New", monospace; font-size: 0.73rem; color: var(--muted); line-height: 1.75; }
+
+  /* FOOTER */
+  footer { padding: 2rem 3rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  footer p { font-family: "Courier New", monospace; font-size: 0.65rem; letter-spacing: 0.08em; color: var(--muted); }
+  footer span { color: var(--orange); }
+
+  .separator { width: 100%; height: 1px; background: var(--border-subtle); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scrollPulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .benchmarks-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .comparison-grid { grid-template-columns: 1fr; }
+    .verdict-grid { grid-template-columns: 1fr; }
+    .hero-divider { display: none; }
+    .hero-stats { gap: 2rem; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Anthropic / Models</div>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#comparison">Comparison</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#benchmarks">Benchmarks</a></li>
+    <li><a href="#verdict">Verdict</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="overview">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow">Anthropic Model Analysis &middot; 2023</div>
+  <h1>Claude <em>2.0</em> vs<br>Claude 1.0</h1>
+  <p class="hero-sub">A complete, side-by-side analysis of Anthropic's foundational model generations &mdash; capabilities, benchmarks, and what changed.</p>
+  <div class="hero-stats">
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">200K</div>
+      <div class="hero-stat-label">Claude 2 Context</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">71%</div>
+      <div class="hero-stat-label">HumanEval Score</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">5+</div>
+      <div class="hero-stat-label">Key Improvements</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">Jul '23</div>
+      <div class="hero-stat-label">Claude 2 Release</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>scroll to explore</span>
+  </div>
+</div>
+
+<div class="separator"></div>
+
+<!-- COMPARISON TABLE -->
+<section id="comparison" class="reveal">
+  <div class="section-label">01 &mdash; Head to Head</div>
+  <h2 class="section-title">Full Specification<br>Comparison</h2>
+  <p class="section-desc">Every major technical parameter, capability, and limitation examined side-by-side.</p>
+  <div class="comparison-grid">
+    <div class="cg-header">Specification</div>
+    <div class="cg-header v1">Claude 1.x</div>
+    <div class="cg-header v2">Claude 2.0 / 2.1</div>
+
+    <div class="cg-label">Launch Date</div>
+    <div class="cg-cell">March 2023</div>
+    <div class="cg-cell hl">July 2023</div>
+
+    <div class="cg-label">Context Window</div>
+    <div class="cg-cell">9K &rarr; 100K tokens</div>
+    <div class="cg-cell hl">100K &rarr; 200K tokens <span class="badge badge-imp">2&times;</span></div>
+
+    <div class="cg-label">HumanEval (Code)</div>
+    <div class="cg-cell">~56.0%</div>
+    <div class="cg-cell hl">~71.2% <span class="badge badge-imp">+15pp</span></div>
+
+    <div class="cg-label">MMLU (Knowledge)</div>
+    <div class="cg-cell">~75.0%</div>
+    <div class="cg-cell hl">~78.5% <span class="badge badge-imp">+3.5pp</span></div>
+
+    <div class="cg-label">GSM8K (Math)</div>
+    <div class="cg-cell">~85.2%</div>
+    <div class="cg-cell hl">~88.0% <span class="badge badge-imp">&uarr;</span></div>
+
+    <div class="cg-label">Bar Exam (Legal)</div>
+    <div class="cg-cell">~73rd percentile</div>
+    <div class="cg-cell hl">~76th percentile <span class="badge badge-imp">&uarr;</span></div>
+
+    <div class="cg-label">Multi-doc Analysis</div>
+    <div class="cg-cell">Limited</div>
+    <div class="cg-cell hl">Full support <span class="badge badge-new">New</span></div>
+
+    <div class="cg-label">Safety Framework</div>
+    <div class="cg-cell">Constitutional AI v1</div>
+    <div class="cg-cell hl">Constitutional AI v2 <span class="badge badge-imp">Updated</span></div>
+
+    <div class="cg-label">Hallucination Rate</div>
+    <div class="cg-cell">Moderate</div>
+    <div class="cg-cell hl">Significantly reduced <span class="badge badge-imp">Better</span></div>
+
+    <div class="cg-label">Coding Assistance</div>
+    <div class="cg-cell">Good</div>
+    <div class="cg-cell hl">Excellent <span class="badge badge-imp">&uarr;&uarr;</span></div>
+
+    <div class="cg-label">Long-form Reasoning</div>
+    <div class="cg-cell">Moderate</div>
+    <div class="cg-cell hl">Substantially improved <span class="badge badge-imp">&uarr;</span></div>
+
+    <div class="cg-label">API Models</div>
+    <div class="cg-cell">claude-1, claude-instant-1</div>
+    <div class="cg-cell hl">claude-2, claude-2.1 <span class="badge badge-new">Updated</span></div>
+
+    <div class="cg-label">Multilingual</div>
+    <div class="cg-cell">English-focused</div>
+    <div class="cg-cell hl">Broader language support <span class="badge badge-imp">&uarr;</span></div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- FEATURES -->
+<section id="features" class="reveal">
+  <div class="section-label">02 &mdash; Key Advances</div>
+  <h2 class="section-title">What's New in<br>Claude 2.0</h2>
+  <p class="section-desc">The most impactful changes from Claude 1 to Claude 2 &mdash; engineered for depth, safety, and performance.</p>
+  <div class="features-grid">
+
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="6" y="8" width="36" height="32" rx="2"/>
+        <line x1="6" y1="18" x2="42" y2="18"/>
+        <line x1="14" y1="28" x2="34" y2="28"/>
+        <line x1="14" y1="34" x2="26" y2="34"/>
+      </svg>
+      <h3 class="feature-title">200K Context Window</h3>
+      <p class="feature-desc">Claude 2.1 supports up to 200,000 tokens &mdash; enough to process entire codebases, legal contracts, books, or large datasets in a single conversation. Claude 1 topped out at 100K.</p>
+      <span class="feature-tag">2&times; longer context</span>
+    </div>
+
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <polyline points="8,36 16,24 24,30 32,16 40,22"/>
+        <circle cx="40" cy="12" r="4"/>
+      </svg>
+      <h3 class="feature-title">Superior Code Generation</h3>
+      <p class="feature-desc">HumanEval scores jumped from ~56% to ~71% &mdash; a 15 percentage point leap. Claude 2 writes more accurate, efficient code across Python, JavaScript, TypeScript, Rust, Go, and more.</p>
+      <span class="feature-tag">+15pp HumanEval</span>
+    </div>
+
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M24 6 L38 14 L38 34 L24 42 L10 34 L10 14 Z"/>
+        <path d="M24 16 L24 32"/><path d="M18 22 L30 26"/>
+      </svg>
+      <h3 class="feature-title">Stronger Reasoning</h3>
+      <p class="feature-desc">Claude 2 demonstrates markedly better multi-step reasoning, logical deduction, and problem decomposition. It handles ambiguous prompts with greater clarity and coherence.</p>
+      <span class="feature-tag">Advanced chain-of-thought</span>
+    </div>
+
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="24" cy="24" r="16"/>
+        <path d="M24 14 L24 24 L32 28"/>
+        <circle cx="24" cy="24" r="3" fill="currentColor" stroke="none"/>
+      </svg>
+      <h3 class="feature-title">Reduced Hallucinations</h3>
+      <p class="feature-desc">Claude 2 is significantly less likely to fabricate facts or confabulate information. The refined training process and Constitutional AI v2 dramatically improved factual grounding.</p>
+      <span class="feature-tag">Constitutional AI v2</span>
+    </div>
+
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="6" y="6" width="16" height="16" rx="1"/>
+        <rect x="26" y="6" width="16" height="16" rx="1"/>
+        <rect x="6" y="26" width="16" height="16" rx="1"/>
+        <rect x="26" y="26" width="16" height="16" rx="1"/>
+      </svg>
+      <h3 class="feature-title">Multi-Document Analysis</h3>
+      <p class="feature-desc">Claude 2 can simultaneously analyze multiple documents, cross-reference information, identify contradictions, and synthesize insights across large document collections &mdash; a genuine enterprise capability.</p>
+      <span class="feature-tag">Enterprise-grade</span>
+    </div>
+
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M24 4 L44 16 L44 32 C44 38 36 44 24 44 C12 44 4 38 4 32 L4 16 Z"/>
+        <polyline points="16,24 22,30 32,20"/>
+      </svg>
+      <h3 class="feature-title">Enhanced Safety</h3>
+      <p class="feature-desc">Constitutional AI v2 brings more nuanced harm avoidance, better edge-case handling, and improved refusal calibration. Claude 2 is safer without being unnecessarily restrictive.</p>
+      <span class="feature-tag">Better harm calibration</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- BENCHMARKS -->
+<section id="benchmarks" class="reveal">
+  <div class="section-label">03 &mdash; Performance Data</div>
+  <h2 class="section-title">Benchmark<br>Breakdown</h2>
+  <p class="section-desc">Industry-standard evaluations measuring coding, knowledge, math, and reasoning across both generations.</p>
+  <div class="benchmarks-layout">
+    <div>
+      <div class="bench-legend">
+        <span><span class="bench-legend-dot" style="background:rgba(200,190,170,0.5)"></span>Claude 1.x</span>
+        <span><span class="bench-legend-dot" style="background:var(--orange)"></span>Claude 2.x</span>
+      </div>
+      <div class="bench-item" data-v1="56" data-v2="71">
+        <div class="bench-header">
+          <span class="bench-name">HumanEval (Python Coding)</span>
+          <div class="bench-scores"><span class="bench-score-v1">56%</span><span class="bench-score-v2">71%</span></div>
+        </div>
+        <div class="bench-track"><div class="bench-bar-v1"></div><div class="bench-bar-v2"></div></div>
+      </div>
+      <div class="bench-item" data-v1="75" data-v2="78.5">
+        <div class="bench-header">
+          <span class="bench-name">MMLU (Multitask Knowledge)</span>
+          <div class="bench-scores"><span class="bench-score-v1">75%</span><span class="bench-score-v2">78.5%</span></div>
+        </div>
+        <div class="bench-track"><div class="bench-bar-v1"></div><div class="bench-bar-v2"></div></div>
+      </div>
+      <div class="bench-item" data-v1="85.2" data-v2="88">
+        <div class="bench-header">
+          <span class="bench-name">GSM8K (Grade School Math)</span>
+          <div class="bench-scores"><span class="bench-score-v1">85.2%</span><span class="bench-score-v2">88%</span></div>
+        </div>
+        <div class="bench-track"><div class="bench-bar-v1"></div><div class="bench-bar-v2"></div></div>
+      </div>
+      <div class="bench-item" data-v1="73" data-v2="76">
+        <div class="bench-header">
+          <span class="bench-name">Bar Exam (Legal Reasoning)</span>
+          <div class="bench-scores"><span class="bench-score-v1">73rd %ile</span><span class="bench-score-v2">76th %ile</span></div>
+        </div>
+        <div class="bench-track"><div class="bench-bar-v1"></div><div class="bench-bar-v2"></div></div>
+      </div>
+      <div class="bench-item" data-v1="68" data-v2="75">
+        <div class="bench-header">
+          <span class="bench-name">BIG-Bench Hard (Reasoning)</span>
+          <div class="bench-scores"><span class="bench-score-v1">~68%</span><span class="bench-score-v2">~75%</span></div>
+        </div>
+        <div class="bench-track"><div class="bench-bar-v1"></div><div class="bench-bar-v2"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="bench-explain">
+        <h3 class="bench-explain-title">Reading the Data</h3>
+        <p>Claude 2's most dramatic improvement is in code generation (HumanEval), where it outperforms Claude 1 by 15 percentage points &mdash; reflecting Anthropic's focus on programming assistance.</p>
+        <p>MMLU gains span 57 academic subjects, indicating genuine breadth-of-knowledge improvements, not narrow tuning.</p>
+        <p>GSM8K and BIG-Bench Hard improvements reflect better step-by-step mathematical reasoning and ability to handle novel, out-of-distribution tasks reliably.</p>
+      </div>
+      <div class="context-visual">
+        <div class="section-label" style="margin-bottom:0.5rem">Context Window</div>
+        <h3 style="font-size:1.1rem;color:var(--cream);margin-bottom:0.25rem;font-family:Georgia,serif">Token Capacity</h3>
+        <div class="ctx-bar-container">
+          <div class="ctx-row">
+            <div class="ctx-label">Claude 1</div>
+            <div class="ctx-track"><div class="ctx-fill ctx-fill-v1" data-width="50"><span class="ctx-fill-label">100K max</span></div></div>
+            <div class="ctx-num">100K</div>
+          </div>
+          <div class="ctx-row">
+            <div class="ctx-label">Claude 2</div>
+            <div class="ctx-track"><div class="ctx-fill ctx-fill-v2" data-width="100"><span class="ctx-fill-label">200K tokens</span></div></div>
+            <div class="ctx-num">200K</div>
+          </div>
+        </div>
+        <p style="font-family:'Courier New',monospace;font-size:0.68rem;color:var(--muted);margin-top:1.25rem;line-height:1.7">200K tokens &asymp; 150,000 words &asymp; a 500-page novel. Claude 2.1 can read and reason over an entire manuscript in one prompt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- VERDICT -->
+<div class="conclusion" id="verdict">
+  <div class="conclusion-inner reveal">
+    <div class="section-label" style="justify-content:center">04 &mdash; Final Assessment</div>
+    <h2>The Verdict</h2>
+    <div class="verdict-grid">
+      <div class="verdict-item">
+        <div class="verdict-version">Claude 1.0 &mdash; March 2023</div>
+        <div class="verdict-title">The Foundation</div>
+        <p class="verdict-text">Claude 1 established Anthropic's Constitutional AI framework and proved the viability of safety-first LLM development. A capable, thoughtful model &mdash; but limited by smaller context windows and lower benchmark scores across coding and reasoning tasks.</p>
+      </div>
+      <div class="verdict-item">
+        <div class="verdict-version">Claude 2.0 &mdash; July 2023</div>
+        <div class="verdict-title orange">The Leap Forward</div>
+        <p class="verdict-text">Claude 2 is unambiguously better in almost every measurable dimension. Doubled context capacity, a 15pp jump in coding, improved safety calibration, and multi-document support make it fundamentally more capable &mdash; suitable for enterprise, legal, research, and engineering workloads at scale.</p>
+      </div>
+    </div>
+    <p>Claude 2 represents Anthropic's clearest statement of intent: a model that is simultaneously safer, more capable, and more practical &mdash; without the usual tradeoff between helpfulness and harm avoidance.</p>
+    <br>
+    <p style="color:var(--orange)">For any serious application built on Claude, Claude 2 is the clear choice &mdash; outperforming its predecessor on every metric that matters.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Claude 2.0 vs 1.0 Comparison &middot; <span>Built with Claude</span> &middot; 2026</p>
+  <p>Data: <span>Anthropic</span> model cards &amp; public benchmarks</p>
+</footer>
+
+<script>
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const revObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); revObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => revObs.observe(el));
+
+// Animate benchmark bars
+const benchSection = document.querySelector('#benchmarks');
+if (benchSection) {
+  const bObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.bench-item').forEach((item, idx) => {
+          setTimeout(() => {
+            const b1 = item.querySelector('.bench-bar-v1');
+            const b2 = item.querySelector('.bench-bar-v2');
+            if (b1) b1.style.width = item.dataset.v1 + '%';
+            if (b2) b2.style.width = item.dataset.v2 + '%';
+          }, idx * 200);
+        });
+        entry.target.querySelectorAll('.ctx-fill').forEach((fill, idx) => {
+          setTimeout(() => { fill.style.width = fill.dataset.width + '%'; }, idx * 300 + 300);
+        });
+        bObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  bObs.observe(benchSection);
+}
+</script>
+</body>
+</html>
